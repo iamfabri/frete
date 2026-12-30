@@ -1,0 +1,220 @@
+:root {
+  --bg: #f3f4f1;
+  --card: #ffffff;
+  --text: #1b1f1d;
+  --muted: #5f6964;
+  --line: #dcdfd9;
+  --accent: #0f6b4f;
+  --accent-text: #ffffff;
+  --good: #0f6b4f;
+  --bad: #b3261e;
+  --soft: #e6efe9;
+  --field: #f3f5f1;
+  --bar: rgba(255, 255, 255, 0.94);
+  --tab-h: 3.4em;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #111513;
+  --card: #1b211e;
+  --text: #eef1ee;
+  --muted: #a3ada7;
+  --line: #2e3632;
+  --accent: #4fc79c;
+  --accent-text: #0c1512;
+  --good: #5fd6a9;
+  --bad: #ff8a80;
+  --soft: #26302b;
+  --field: #141917;
+  --bar: rgba(27, 33, 30, 0.94);
+  color-scheme: dark;
+}
+/* Fundo certo antes de o JavaScript rodar / Right background before JavaScript runs */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --bg: #111513; --card: #1b211e; --text: #eef1ee; --line: #2e3632; }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Nunca menos de 16px: abaixo disso o iPhone dá zoom ao focar um campo.
+     Never under 16px: below that, iPhone zooms in when a field gets focus. */
+  font-size: clamp(max(16px, 1rem), 0.55vw + 0.75rem, 3.5rem);
+  line-height: 1.4;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Qual tela aparece / Which screen shows */
+body[data-view="editor"] .home-only,
+body:not([data-view="editor"]) .editor-only,
+body[data-view="trips"] #balanceView,
+body[data-view="balance"] #tripsView { display: none; }
+
+.app {
+  max-width: 34em;
+  margin: 0 auto;
+  padding:
+    max(0.75em, env(safe-area-inset-top))
+    max(1em, env(safe-area-inset-right))
+    calc(var(--tab-h) + 1.5em + env(safe-area-inset-bottom))
+    max(1em, env(safe-area-inset-left));
+}
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.5em; margin-bottom: 0.75em;
+}
+h1 { font-size: 1.25em; margin: 0; min-width: 0; }
+.card h2 {
+  font-size: 0.85em; margin: 0 0 0.6em; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.stage {
+  font-size: 0.8em; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 2em; padding: 0.1em 0.6em;
+}
+.tools { display: flex; gap: 0.4em; margin-left: auto; }
+
+button {
+  font: inherit; color: inherit; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card);
+  border-radius: 0.75em; padding: 0.5em 0.9em;
+  min-height: 2.75em; min-width: 2.75em;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none;
+}
+button:active, .trips a:active { opacity: 0.7; }
+button:disabled { opacity: 0.35; cursor: default; }
+.primary {
+  background: var(--accent); color: var(--accent-text);
+  border-color: var(--accent); font-weight: 600;
+}
+.danger { color: var(--bad); }
+.wide { width: 100%; margin-bottom: 1em; }
+:is(button, input, a):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.card, .notice {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 1em; padding: 0.9em 1em; margin: 0 0 1em;
+}
+.notice p { margin: 0.3em 0 0.7em; }
+.notice .actions { display: flex; flex-wrap: wrap; gap: 0.5em; }
+.notice.error { border-color: var(--bad); color: var(--bad); }
+.hint { color: var(--muted); font-size: 0.85em; margin: 0.5em 0; }
+.empty { color: var(--muted); text-align: center; margin: 1.25em 0; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+
+.month {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.5em; margin-bottom: 1em;
+}
+.month h2 { font-size: 1.1em; margin: 0; text-align: center; }
+
+/* Lista de fretes / Trip list */
+ul { list-style: none; margin: 0; padding: 0; }
+.trips a {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75em;
+  background: var(--card); border: 1px solid var(--line); border-radius: 1em;
+  padding: 0.8em 1em; margin-bottom: 0.6em; color: inherit; text-decoration: none;
+}
+.trips a > div { min-width: 0; overflow-wrap: anywhere; }
+small { display: block; color: var(--muted); font-size: 0.85em; }
+.amount { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Resultado sempre à vista / Result always in view */
+.summary {
+  position: -webkit-sticky; position: sticky; z-index: 5;
+  top: max(0.5em, env(safe-area-inset-top));
+  background: var(--bar);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid var(--line); border-radius: 1em;
+  padding: 0.7em 1em; margin-bottom: 1em;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.1em 0.75em;
+}
+.profit {
+  font-size: 1.6em; font-weight: 700; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Campos / Fields */
+.field { display: flex; align-items: center; gap: 0.75em; padding: 0.3em 0; }
+.field label { flex: 0 0 35%; min-width: 0; }
+.field > input, .field > .money { flex: 1 1 0; min-width: 0; }
+.money { display: flex; align-items: center; gap: 0.4em; }
+.money span { color: var(--muted); }
+input {
+  font: inherit; color: inherit; width: 100%; min-width: 0;
+  background: var(--field); border: 1px solid var(--line);
+  border-radius: 0.75em; padding: 0.5em 0.7em; height: 3em;
+  -webkit-appearance: none; appearance: none;
+}
+.money input { text-align: right; font-variant-numeric: tabular-nums; }
+.money.big input { font-size: 1.3em; height: 2.6em; }
+.categories { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5em; margin-bottom: 0.75em; }
+.categories button { background: var(--soft); border-color: transparent; min-height: 3em; padding: 0.5em; }
+
+.line {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75em; padding: 0.4em 0;
+}
+.expenses .line { border-top: 1px solid var(--line); }
+.expenses .line > span:first-child { flex: 1 1 auto; min-width: 0; }
+.expenses button { border: 0; background: transparent; color: var(--muted); padding: 0; }
+
+/* Balanço / Balance */
+.balance-total { text-align: center; }
+.balance-total .profit { display: block; font-size: 2em; }
+.bar { height: 0.5em; border-radius: 1em; background: var(--soft); overflow: hidden; margin-bottom: 0.5em; }
+.bar div { height: 100%; border-radius: 1em; background: var(--accent); }
+.card .line > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.total { border-top: 1px solid var(--line); font-weight: 600; }
+
+/* Abas / Tabs */
+.tabs {
+  position: fixed; z-index: 10; left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: center;
+  background: var(--bar);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  padding: 0.2em env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.tabs a {
+  flex: 1 1 0; max-width: 17em; min-height: var(--tab-h);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); text-decoration: none;
+}
+.tabs a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+
+/* Celular bem estreito: nome em cima do campo / Very narrow phone: label above the field */
+@media (max-width: 22em) {
+  .field { flex-wrap: wrap; gap: 0.2em; }
+  .field label, .field > input, .field > .money { flex: 1 1 100%; }
+}
+
+.about { margin-top: 2em; text-align: center; font-size: 0.875rem; }
+.about a { color: inherit; display: inline-block; padding: 0.6em 0.3em; }
+
+/* Celular deitado / Phone on its side */
+@media (orientation: landscape) and (max-height: 30em) {
+  .summary { position: static; }
+  .app { max-width: 46em; }
+}
+
+/* Tablet e maiores: fretes e balanço lado a lado, sem abas.
+   Tablet and larger: trips and balance side by side, no tabs. */
+@media (min-width: 56em) and (min-height: 30em) {
+  .app { max-width: 66em; padding-bottom: 2em; }
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1em; align-items: start; }
+  body[data-view="trips"] #balanceView,
+  body[data-view="balance"] #tripsView { display: block; }
+  .tabs { display: none !important; }
+}
+/* .columns e .home-only no mesmo elemento: esconder vence.
+   .columns and .home-only on the same element: hiding wins. */
+body[data-view="editor"] .columns.home-only { display: none; }

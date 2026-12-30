@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f4f1">
+<meta name="description" content="Quanto sobra de cada frete depois dos gastos, com balanço do mês. Funciona sem internet.">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Frete">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamfabri.com/frete/">
+<meta property="og:title" content="Lucro do Frete">
+<meta property="og:description" content="Quanto sobra de cada frete depois dos gastos, com balanço do mês.">
+<meta property="og:image" content="https://iamfabri.com/frete/icons/share-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Lucro do Frete</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body data-view="trips">
+<div class="app">
+  <header class="top">
+    <h1 class="home-only" data-i18n="title">Lucro do Frete</h1>
+    <span class="stage home-only" data-i18n="stage">alfa</span>
+    <button type="button" class="editor-only" id="backBtn">‹ <span data-i18n="back">Fretes</span></button>
+    <div class="tools">
+      <button type="button" id="langBtn">EN</button>
+      <button type="button" id="themeBtn">◐</button>
+    </div>
+  </header>
+
+  <p class="notice error" id="saveError" role="alert" hidden data-i18n="saveError"></p>
+
+  <section class="notice home-only" id="installTip" hidden>
+    <strong data-i18n="installTitle"></strong>
+    <p id="installText"></p>
+    <div class="actions">
+      <button type="button" class="primary" id="installBtn" data-i18n="install" hidden></button>
+      <button type="button" id="installDismiss" data-i18n="dismiss"></button>
+    </div>
+  </section>
+
+  <div class="month home-only">
+    <button type="button" id="prevMonth">‹</button>
+    <h2 id="monthName" aria-live="polite"></h2>
+    <button type="button" id="nextMonth">›</button>
+  </div>
+
+  <div class="columns home-only">
+    <main id="tripsView">
+      <button type="button" class="primary wide" id="newTrip" data-i18n="newTrip">+ Novo frete</button>
+      <ul class="trips" id="tripList"></ul>
+      <p class="empty" id="noTrips" data-i18n="noTrips"></p>
+    </main>
+    <section id="balanceView"></section>
+  </div>
+
+  <main class="editor-only" id="editorView">
+    <section class="summary" aria-live="polite">
+      <div>
+        <strong id="profitLabel"></strong>
+        <small id="spentLine"></small>
+      </div>
+      <span class="profit" id="profitValue"></span>
+    </section>
+
+    <div class="columns">
+      <section class="card">
+        <h2 data-i18n="trip">Frete</h2>
+        <div class="field">
+          <label for="freight" data-i18n="freightValue">Valor do frete</label>
+          <div class="money"><span aria-hidden="true">R$</span><input id="freight" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="0,00"></div>
+        </div>
+        <div class="field">
+          <label for="origin" data-i18n="origin">Origem</label>
+          <input id="origin" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="destination" data-i18n="destination">Destino</label>
+          <input id="destination" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="date" data-i18n="date">Data</label>
+          <input id="date" type="date" required>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="expenses">Gastos</h2>
+        <div class="money big"><span aria-hidden="true">R$</span><input id="amount" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="0,00" aria-describedby="amountHint"></div>
+        <p class="hint" id="amountHint" role="status"></p>
+        <div class="categories" id="categories"></div>
+        <ul class="expenses" id="expenseList"></ul>
+        <p class="empty" id="noExpenses" data-i18n="noExpenses"></p>
+      </section>
+    </div>
+
+    <button type="button" class="danger wide" id="deleteTrip" data-i18n="deleteTrip">Apagar frete</button>
+  </main>
+
+  <footer class="about home-only"><a id="privacyLink" href="https://iamfabri.com/pt-br/privacy/">Privacidade</a> · <a id="contactLink" href="https://iamfabri.com/pt-br/contact/">Contato</a></footer>
+</div>
+
+<nav class="tabs home-only">
+  <a href="#/trips" id="tabTrips" data-i18n="tabTrips">Fretes</a>
+  <a href="#/balance" id="tabBalance" data-i18n="tabBalance">Balanço</a>
+</nav>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0e0088aa34c24d6bae50ff8787f3a145"}'></script>
+</body>
+</html>
